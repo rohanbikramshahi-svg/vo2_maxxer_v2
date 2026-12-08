@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VO2 MAXXER</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 8%;
+    border-bottom: 1px solid #29364b;
+}
+
+header h1 {
+    color: #39d98a;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 65px auto;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #aab6c8;
+    line-height: 1.7;
+}
+
+.card {
+    background: #1c293d;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 16px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #46546a;
+    border-radius: 8px;
+    background: #101827;
+    color: white;
+    font-size: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #39d98a;
+    color: #101827;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #28bd76;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: #101827;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#score {
+    color: #39d98a;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>VO2 MAXXER</h1>
+</header>
+
+<div class="container">
+
+    <h2>Discover your VO2 max.</h2>
+
+    <p>
+        Measure your cardiovascular fitness using
+        the 12-minute Cooper Running Test.
+    </p>
+
+    <div class="card">
+
+        <h3>12-MINUTE COOPER TEST</h3>
+
+        <label for="distance">
+            Enter your total running distance (metres)
+        </label>
+
+        <input
+            type="number"
+            id="distance"
+            placeholder="Example: 2800"
+            min="505"
+            step="1"
+        >
+
+        <button onclick="calculateVO2()">
+            CALCULATE MY VO2 MAX
+        </button>
+
+        <div id="result">
+
+            <p>YOUR ESTIMATED VO2 MAX</p>
+
+            <div id="score">0</div>
+
+            <p>ml/kg/min</p>
+
+            <h3 id="fitness"></h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculateVO2() {
+
+    const distance = Number(
+        document.getElementById("distance").value
+    );
+
+    if (!Number.isFinite(distance) || distance <= 0) {
+        alert("Please enter a valid distance.");
+        return;
+    }
+
+    const vo2 = (distance - 504.9) / 44.73;
+
+    if (vo2 <= 0) {
+        alert("Please check your distance. It is too low for this formula.");
+        return;
+    }
+
+    document.getElementById("score").innerText =
+        vo2.toFixed(2);
+
+    let fitness = "Result calculated";
+
+    if (vo2 >= 55) {
+        fitness = "Excellent estimated aerobic fitness";
+    } else if (vo2 >= 45) {
+        fitness = "Very good estimated aerobic fitness";
+    } else if (vo2 >= 35) {
+        fitness = "Moderate estimated aerobic fitness";
+    } else {
+        fitness = "Developing aerobic fitness";
+    }
+
+    document.getElementById("fitness").innerText =
+        fitness;
+
+    document.getElementById("result").style.display =
+        "block";
+
+}
+
+</script>
+
+</body>
+</html>
